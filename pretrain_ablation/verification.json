@@ -1,0 +1,29 @@
+{
+  "data_hashes_match": true,
+  "subset_from_train_only": true,
+  "initial_weights_verified": true,
+  "validation_selection_verified": true,
+  "reload_checks": [
+    {
+      "name": "scratch_100",
+      "cpu_prediction_matches": 517,
+      "selected_epoch": 10,
+      "cpu_loss": 0.04088849419407273,
+      "gpu_loss": 0.04088847714564556
+    },
+    {
+      "name": "pretrained_10",
+      "cpu_prediction_matches": 517,
+      "selected_epoch": 29,
+      "cpu_loss": 0.05412802575750554,
+      "gpu_loss": 0.05412804936302008
+    },
+    {
+      "name": "scratch_10",
+      "cpu_prediction_matches": 517,
+      "selected_epoch": 28,
+      "cpu_loss": 0.08830182971991238,
+      "gpu_loss": 0.08830185456478849
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "python": "3.11.15",
+  "torch": "2.7.1+cu118",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "parameters": 628226,
+  "config": {
+    "vocab_size": 130,
+    "context": 192,
+    "width": 128,
+    "layers": 3,
+    "heads": 4,
+    "ff_width": 512,
+    "dropout": 0.1,
+    "position_encoding": "rope"
+  },
+  "variant": "scratch_100",
+  "init_source": "improvements/rope_h4/weights/initial.pt",
+  "train_fraction": 1.0,
+  "train_samples": 4125,
+  "train_ham": 3613,
+  "train_spam": 512,
+  "finetune_epochs": 20,
+  "finetune_lr": 0.0003,
+  "batch_size": 32,
+  "seed": 43
+}

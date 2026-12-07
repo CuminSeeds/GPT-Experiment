@@ -165,6 +165,30 @@ python infer_token_embedding.py --variant mixed_cbow --mode generate --prompt "T
 
 CBOW 参考：Mikolov 等，Efficient Estimation of Word Representations in Vector Space (2013)，https://arxiv.org/abs/1301.3781 。
 
+## 预训练必要性消融与少样本对照实验
+
+固定 RoPE、4 头、128 维、3 层解码器的字符级主干（628,226 参数），直接对比从预训练权重出发（`improvements/rope_h4/weights/pretrained.pt`）与从完全相同的随机初始化权重出发（`improvements/rope_h4/weights/initial.pt`）在 100% 训练集（4,125 条，20 轮）和 10% 分层训练子集（412 条：361 普通 + 51 垃圾，50 轮）上的微调效果。100% 预训练组复用 `improvements/rope_h4` 的已有结果。四组均在完整验证集（516 条）上按最小交叉熵损失选型，并在同一 517 条测试集上评估。
+
+| 配置 | 训练样本数 | 选中轮次 | 验证损失 | 验证准确率 | 测试准确率 | 垃圾查准率 | 垃圾查全率 | 垃圾 F1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 预训练+微调（100%） | 4,125 | 13 | 0.0448 | 98.84% | 98.84% | 96.83% | 93.85% | 0.9531 |
+| 随机初始化（100%） | 4,125 | 10 | 0.0658 | 98.45% | 98.84% | 92.75% | 98.46% | 0.9552 |
+| 预训练+微调（10%） | 412 | 29 | 0.0868 | 97.87% | 99.03% | 95.45% | 96.92% | 0.9618 |
+| 随机初始化（10%） | 412 | 28 | 0.1399 | 96.90% | 97.29% | 91.80% | 86.15% | 0.8889 |
+
+新增文件与运行方式：
+
+- `pretrain_ablation.py`：构建固定 10% 分层训练子集并运行三组新增对照（不覆盖既有实验文件）。
+- `verify_pretrain_ablation.py`：核对数据哈希、子集无泄漏、初始权重逐位一致、验证集选型及 517 条 CPU 重载预测。
+- `plot_pretrain_ablation.py`：绘制 100% 与 10% 训练数据下的损失与准确率对比曲线（`figures/pretrain_ablation_finetune.png`）。
+- `pretrain_ablation/`：子集文件、设置、汇总对比、核对记录及三组模型的完整历史、权重与预测结果。
+
+```powershell
+python pretrain_ablation.py
+python verify_pretrain_ablation.py
+python plot_pretrain_ablation.py
+```
+
 ## 报告字体
 
 Word 报告与全部图形中的文字统一使用宋体、黑色。图形保留 Matplotlib 默认配色和线条样式，只调整文字字体与字色。plot_font.py 提供统一设置，Windows 下使用系统自带的 C:/Windows/Fonts/simsun.ttc。字体调整不改变数据、模型权重和实验指标。
